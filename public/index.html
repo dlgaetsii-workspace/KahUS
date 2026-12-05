@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FDF9EC">
+  <meta name="description" content="Un cuestionario, muchos animales y una sola pregunta: ¿quién llegará al podio?">
+  <title>KahUS · Juega en equipo</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/vendor/qrcode.js" defer></script>
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="KahUS, inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Kah<span>US</span><span class="brand-dot">.</span></a>
+    <nav id="nav" aria-label="Navegación principal"></nav>
+  </header>
+  <main id="app" aria-live="polite"><div class="loading"><span class="eyebrow">PREPARANDO LA SALA</span><h1>Un momento…</h1></div></main>
+  <footer class="footer"><span>Un juego. Muchas mentes. <strong>Buen rollo.</strong></span><span id="connection" class="connection">Conectando…</span></footer>
+  <div id="toast" role="alert" hidden></div>
+  <dialog id="confirm-dialog"><form method="dialog"><span class="eyebrow">ANTES DE SEGUIR</span><h2 id="confirm-title"></h2><p id="confirm-copy"></p><div class="dialog-actions"><button value="cancel" class="button secondary">Cancelar</button><button value="ok" class="button danger">Confirmar</button></div></form></dialog>
+</body>
+</html>

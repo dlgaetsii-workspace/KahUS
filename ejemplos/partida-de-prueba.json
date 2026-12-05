@@ -1,0 +1,102 @@
+{
+  "title": "Partida de prueba: ¿Cómo funciona KahUS?",
+  "description": "8 preguntas rápidas para probar la sala, el proyector y los móviles mientras descubres cómo funciona la aplicación.",
+  "questions": [
+    {
+      "text": "¿Dónde aparecen el enunciado de la pregunta y las cuatro opciones A, B, C y D?",
+      "options": [
+        "En el móvil de cada jugador",
+        "En la pantalla grande proyectada (/pantalla)",
+        "En un correo electrónico",
+        "En un archivo PDF"
+      ],
+      "correct": 1,
+      "seconds": 20,
+      "image": ""
+    },
+    {
+      "text": "¿Qué necesitas crear en tu móvil para entrar a jugar una partida de KahUS?",
+      "options": [
+        "Una cuenta con correo y contraseña",
+        "Descargar una aplicación de la tienda",
+        "Nada: solo escribir un apodo y elegir tu animal",
+        "Introducir una tarjeta bancaria"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "image": ""
+    },
+    {
+      "text": "Si aciertas una pregunta, ¿cuántos puntos puedes ganar según lo rápido que respondas?",
+      "options": [
+        "Siempre exactamente 100 puntos",
+        "Entre 10 y 50 puntos",
+        "Entre 500 y 1.000 puntos",
+        "10.000 puntos fijos"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "image": ""
+    },
+    {
+      "text": "¿Qué ocurre si recargas por accidente el navegador del móvil en mitad de la partida?",
+      "options": [
+        "Conservas tu sesión, tu animal y tus puntos",
+        "Pierdes todos tus puntos y sales de la sala",
+        "Se reinicia la partida para todo el grupo",
+        "Cambias automáticamente de animal"
+      ],
+      "correct": 0,
+      "seconds": 15,
+      "image": ""
+    },
+    {
+      "text": "¿Hasta cuántas personas pueden jugar a la vez en una misma sala de KahUS?",
+      "options": [
+        "Hasta 10 jugadores",
+        "Hasta 25 jugadores",
+        "Hasta 40 jugadores",
+        "Hasta 60 jugadores"
+      ],
+      "correct": 3,
+      "seconds": 20,
+      "image": ""
+    },
+    {
+      "text": "¿Qué muestra la pantalla proyectada entre una pregunta y la siguiente?",
+      "options": [
+        "Solo el nombre del último clasificado",
+        "El Top 5 general (y cada móvil ve su propio puesto)",
+        "Las respuestas de la siguiente pregunta",
+        "La contraseña del anfitrión"
+      ],
+      "correct": 1,
+      "seconds": 15,
+      "image": ""
+    },
+    {
+      "text": "Al terminar la última pregunta, ¿en qué orden descubre el anfitrión el podio final?",
+      "options": [
+        "Primero, segundo y tercero",
+        "Todos a la vez sin aviso",
+        "Tercero, segundo y primero",
+        "Por orden alfabético"
+      ],
+      "correct": 2,
+      "seconds": 20,
+      "image": ""
+    },
+    {
+      "text": "¿Qué formatos de archivo puedes importar en /admin para cargar un cuestionario entero de golpe?",
+      "options": [
+        "CSV (Excel / Google Sheets) y JSON",
+        "Solo documentos de Word (.docx)",
+        "Solo presentaciones (.pptx)",
+        "Archivos de audio (.mp3)"
+      ],
+      "correct": 0,
+      "seconds": 15,
+      "image": ""
+    }
+  ]
+}

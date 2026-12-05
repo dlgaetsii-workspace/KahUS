@@ -1,0 +1,8 @@
+{
+  "title": "Mi próximo reto",
+  "description": "Un cuestionario para compartir.",
+  "questions": [
+    {"text":"¿Cuál es el planeta más grande del sistema solar?","options":["Marte","Júpiter","Saturno","Venus"],"correct":1,"seconds":20,"image":""},
+    {"text":"¿Cuántos lados tiene un hexágono?","options":["Cinco","Ocho","Seis","Siete"],"correct":2,"seconds":20,"image":""}
+  ]
+}

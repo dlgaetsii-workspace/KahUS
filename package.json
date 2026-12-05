@@ -1,0 +1,20 @@
+{
+  "name": "kahus",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node --check src/core.js && node --check src/worker.js && node --check public/app.js && node --test tests/core.test.js tests/templates.test.js tests/leaderboard.test.js",
+    "test": "node --test tests/*.test.js",
+    "deploy": "node scripts/deploy.mjs",
+    "postinstall": "node scripts/vendor.mjs",
+    "dev:qa": "node scripts/dev.mjs --qa"
+  },
+  "devDependencies": {
+    "miniflare": "^4.0.0",
+    "qrcode-generator": "^2.0.4",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+# Dependencias y almacén local
+node_modules/
+.pnpm-store/
+.npmrc
+
+# Archivos temporales y estado local de Cloudflare Wrangler
+.wrangler/
+
+# Secretos y configuración local (NUNCA subir al repositorio)
+.dev.vars
+.env*
+!.env.example
+
+# Notas personales, partidas propias y resultados de pruebas locales
+ACCESO.md
+partidas/
+test-results/
+
+# Recursos copiados automáticamente tras npm install (postinstall)
+public/vendor/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
