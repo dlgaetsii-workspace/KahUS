@@ -85,13 +85,13 @@ KahUS funciona como un concurso interactivo en clase, charlas o reuniones. Se di
 ### El ciclo completo de una partida
 
 ```mermaid
-flowchart LR
-  A["1. Sala de espera<br/>(QR y animales)"] --> B["2. Pregunta activa<br/>(Temporizador)"]
+flowchart TD
+  A["1. Sala de espera (QR y animales)"] --> B["2. Pregunta activa (temporizador)"]
   B --> C["3. Respuestas cerradas"]
   C --> D["4. Solución y votos"]
-  D -->|"Quedan preguntas"| E["5. Clasificación<br/>(Top 5)"]
+  D -->|Quedan preguntas| E["5. Clasificación (Top 5)"]
   E --> B
-  D -->|"Última pregunta"| F["6. Podio final<br/>(3.º → 2.º → 1.º)"]
+  D -->|Última pregunta| F["6. Podio final (tercero, segundo y primero)"]
   F --> G["7. Finalizar partida"]
 ```
 
