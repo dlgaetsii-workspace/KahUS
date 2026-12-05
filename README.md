@@ -2,13 +2,13 @@
 
 **KahUS** es una aplicación web de cuestionarios en directo (al estilo de Kahoot) pensada para **un anfitrión, una partida activa y hasta 60 jugadores simultáneos**. Está diseñada en español, funciona en el navegador sin instalar nada en los móviles y se puede publicar **totalmente gratis en Cloudflare** sin contratar servidores, bases de datos externas ni comprar un dominio.
 
-### 🎯 Propósito del proyecto y uso libre
+### Propósito del proyecto y uso libre
 
 Este proyecto nace con un objetivo sencillo: **que cualquier organización estudiantil, asociación, delegación o grupo educativo pueda organizar actividades interactivas sin verse limitado por muros de pago** ni por restricciones artificiales de número de participantes.
 
 **Siéntete completamente libre de descargar, copiar (*fork*) y modificar este proyecto** para adaptarlo a las necesidades de tu organización: puedes cambiar el nombre, adaptar los colores y la estética en `public/styles.css`, ajustar el límite de jugadores o las reglas en `src/core.js`, o pedirle a una herramienta de IA que lo personalice por ti.
 
-> **⚠️ Nota sobre rendimiento en despliegues gratuitos:** Al funcionar sobre infraestructura gratuita de Cloudflare (y a menudo sobre redes Wi-Fi compartidas en aulas o salones de actos), **con muchos jugadores conectados a la vez puede haber un ligero retraso (*delay*)** al cargar pantallas o registrar respuestas. Para una mejor experiencia en grupos grandes, conviene dar un margen cómodo de tiempo por pregunta (por ejemplo, **15–20 segundos** en lugar de tiempos muy cortos).
+> **Nota sobre rendimiento en despliegues gratuitos:** Al funcionar sobre infraestructura gratuita de Cloudflare (y a menudo sobre redes Wi-Fi compartidas en aulas o salones de actos), **con muchos jugadores conectados a la vez puede haber un ligero retraso (*delay*)** al cargar pantallas o registrar respuestas. Para una mejor experiencia en grupos grandes, conviene dar un margen cómodo de tiempo por pregunta (por ejemplo, **15–20 segundos** en lugar de tiempos muy cortos).
 
 | Característica | Detalle |
 | --- | --- |
@@ -22,18 +22,18 @@ Este proyecto nace con un objetivo sencillo: **que cualquier organización estud
 
 ## Índice
 
-1. [¿No tienes conocimientos informáticos? Cómo usar una IA para instalarlo](#-no-tienes-conocimientos-informáticos-cómo-usar-una-ia-para-instalarlo)
-2. [Cómo funciona la aplicación paso a paso](#-cómo-funciona-la-aplicación-paso-a-paso)
-3. [Cómo crear o importar cuestionarios (CSV / Excel y JSON)](#-cómo-crear-o-importar-cuestionarios-csv--excel-y-json)
-4. [Cómo desplegar KahUS gratis en Cloudflare (Guía paso a paso)](#-cómo-desplegar-kahus-gratis-en-cloudflare-guía-paso-a-paso)
-5. [Cómo probar KahUS en tu ordenador (Modo local)](#-cómo-probar-kahus-en-tu-ordenador-modo-local)
-6. [Reglas del juego, privacidad y seguridad](#-reglas-del-juego-privacidad-y-seguridad)
-7. [Estructura del proyecto y comprobaciones técnicas](#-estructura-del-proyecto-y-comprobaciones-técnicas)
-8. [Solución de problemas frecuentes](#-solución-de-problemas-frecuentes)
+1. [¿No tienes conocimientos informáticos? Cómo usar una IA para instalarlo](#no-tienes-conocimientos-informáticos-cómo-usar-una-ia-para-instalarlo)
+2. [Cómo funciona la aplicación paso a paso](#cómo-funciona-la-aplicación-paso-a-paso)
+3. [Cómo crear o importar cuestionarios (CSV / Excel y JSON)](#cómo-crear-o-importar-cuestionarios-csv--excel-y-json)
+4. [Cómo desplegar KahUS gratis en Cloudflare (Guía paso a paso)](#cómo-desplegar-kahus-gratis-en-cloudflare-guía-paso-a-paso)
+5. [Cómo probar KahUS en tu ordenador (Modo local)](#cómo-probar-kahus-en-tu-ordenador-modo-local)
+6. [Reglas del juego, privacidad y seguridad](#reglas-del-juego-privacidad-y-seguridad)
+7. [Estructura del proyecto y comprobaciones técnicas](#estructura-del-proyecto-y-comprobaciones-técnicas)
+8. [Solución de problemas frecuentes](#solución-de-problemas-frecuentes)
 
 ---
 
-## 🤖 ¿No tienes conocimientos informáticos? Cómo usar una IA para instalarlo
+## ¿No tienes conocimientos informáticos? Cómo usar una IA para instalarlo
 
 Si nunca has programado ni usado una terminal, **no pasa nada**: puedes apoyarte en una herramienta de inteligencia artificial (por ejemplo, **Antigravity**, **ChatGPT**, **Claude**, **Gemini** o **Cursor**) para que te guíe paso a paso o ejecute los comandos contigo.
 
@@ -52,7 +52,7 @@ Abre la carpeta descomprimida de KahUS en la herramienta y pídele:
 
 > *"Lee el README.md de este proyecto y ayúdame a desplegar KahUS gratis en mi cuenta de Cloudflare paso a paso. Instala las dependencias, verifica que todo funciona con `npm run check` y guíame cuando tenga que iniciar sesión en Cloudflare y elegir mi contraseña de administrador."*
 
-### 📋 Resumen técnico rápido para asistentes de IA
+### Resumen técnico rápido para asistentes de IA
 
 Si eres un asistente de IA ayudando a una persona a poner en marcha KahUS:
 
@@ -68,7 +68,7 @@ Si eres un asistente de IA ayudando a una persona a poner en marcha KahUS:
 
 ---
 
-## 🎮 Cómo funciona la aplicación paso a paso
+## Cómo funciona la aplicación paso a paso
 
 KahUS funciona como un concurso interactivo en clase, charlas o reuniones. Se divide en **tres pantallas (direcciones web)** distintas que trabajan sincronizadas en tiempo real:
 
@@ -123,7 +123,7 @@ flowchart LR
 
 ---
 
-## 📝 Cómo crear o importar cuestionarios (CSV / Excel y JSON)
+## Cómo crear o importar cuestionarios (CSV / Excel y JSON)
 
 ### Partida de prueba lista para importar (`ejemplos/`)
 
@@ -191,7 +191,7 @@ En JSON, el campo `correct` es un número del `0` al `3` (`0` = A, `1` = B, `2` 
 
 ---
 
-## ☁️ Cómo desplegar KahUS gratis en Cloudflare (Guía paso a paso)
+## Cómo desplegar KahUS gratis en Cloudflare (Guía paso a paso)
 
 Para que los jugadores puedan entrar desde sus móviles escaneando el código QR, KahUS debe estar publicado en una dirección pública de Internet con **HTTPS**. La forma más sencilla y gratuita de hacerlo —exactamente como se diseñó la aplicación— es usando **Cloudflare Workers Free**.
 
@@ -224,7 +224,7 @@ Para que los jugadores puedan entrar desde sus móviles escaneando el código QR
 3. Comprueba que tu plan actual figura como **Workers Free**.
    - Si es la primera vez que entras en *Workers y Pages*, Cloudflare te pedirá elegir un nombre para tu subdominio gratuito `*.workers.dev` (por ejemplo, `tunombre.workers.dev`). Elige el que prefieras (evita datos que no quieras compartir públicamente en la URL).
 
-> **⚠️ Importante:** El script de despliegue de KahUS **nunca activa ni cambia tu plan**, pero tampoco puede comprobar automáticamente si tu cuenta ya tenía un plan de pago activo. Asegúrate manualmente de estar en **Workers Free** antes de publicar si quieres mantener el coste estrictamente en 0 €.
+> **Importante:** El script de despliegue de KahUS **nunca activa ni cambia tu plan**, pero tampoco puede comprobar automáticamente si tu cuenta ya tenía un plan de pago activo. Asegúrate manualmente de estar en **Workers Free** antes de publicar si quieres mantener el coste estrictamente en 0 €.
 
 ### Paso 2: Instalar las dependencias del proyecto
 
@@ -318,7 +318,7 @@ Gratuito significa **dentro de las cuotas del plan Workers Free**, no un servici
 
 ---
 
-## 💻 Cómo probar KahUS en tu ordenador (Modo local)
+## Cómo probar KahUS en tu ordenador (Modo local)
 
 Si quieres probar la aplicación o preparar cuestionarios sin subirla todavía a Internet, puedes ejecutarla en tu propio ordenador:
 
@@ -345,7 +345,7 @@ npm run dev
 
 ---
 
-## 🔒 Reglas del juego, privacidad y seguridad
+## Reglas del juego, privacidad y seguridad
 
 ### Puntuación y desempates
 
@@ -376,7 +376,7 @@ npm run dev
 
 ---
 
-## 🛠️ Estructura del proyecto y comprobaciones técnicas
+## Estructura del proyecto y comprobaciones técnicas
 
 ### Estructura de carpetas
 
@@ -405,7 +405,7 @@ node scripts/cloudflare.mjs deploy --dry-run --outdir .wrangler/build
 
 ---
 
-## ❓ Solución de problemas frecuentes
+## Solución de problemas frecuentes
 
 - **`"node"` o `"npm"` no se reconoce como un comando**: Node.js no está instalado o abriste la terminal antes de instalarlo. Instala Node.js 22+ desde [nodejs.org](https://nodejs.org/), cierra la terminal y ábrela de nuevo.
 - **Al entrar en `/admin` dice que falta configurar la contraseña**: ejecuta `npm run setup` (en local) o `node scripts/cloudflare.mjs secret put ADMIN_PASSWORD` (en Cloudflare) con una contraseña de al menos 12 caracteres.
@@ -417,7 +417,7 @@ node scripts/cloudflare.mjs deploy --dry-run --outdir .wrangler/build
 
 ---
 
-## 🎨 Personalización y licencias de terceros
+## Personalización y licencias de terceros
 
 Puedes descargar y modificar libremente todo el proyecto para adaptarlo a tu asociación u organización estudiantil:
 
