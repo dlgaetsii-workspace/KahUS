@@ -58,11 +58,12 @@ Si eres un asistente de IA ayudando a una persona a poner en marcha KahUS:
 
 - **Requisito único en local**: Node.js `>= 22` (incluye `npm`).
 - **Instalación**: `npm install` (ejecuta automáticamente `postinstall` → `scripts/vendor.mjs`, que copia `qrcode-generator` a `public/vendor/qrcode.js`).
+- **Importante (terminal interactiva)**: `npm run setup`, `node scripts/cloudflare.mjs login` y `npm run deploy` **requieren una terminal interactiva ejecutada directamente por la persona** (prompts por teclado, entrada oculta de secretos y flujo OAuth en navegador); nunca los lances en segundo plano sin TTY.
 - **Despliegue gratuito en Cloudflare**:
-  1. Confirmar con la persona que su cuenta en `dash.cloudflare.com` → **Workers y Pages → Planes** está en **Workers Free** (no activar planes de pago ni servicios adicionales).
+  1. Confirmar con la persona que verificó su correo en Cloudflare y que en `dash.cloudflare.com` → **Workers y Pages → Planes** está en **Workers Free** (no activar planes de pago ni servicios adicionales).
   2. Opcional antes del primer despliegue: editar `"name"` en `wrangler.jsonc` si desea otro subdominio (`https://<name>.<subdominio>.workers.dev`).
   3. Iniciar sesión: `node scripts/cloudflare.mjs login`.
-  4. Desplegar: `npm run deploy` (el script pedirá confirmar escribiendo `FREE`, creará/actualizará el secreto remoto `ADMIN_PASSWORD` con `wrangler secret put ADMIN_PASSWORD` y publicará el Worker + Durable Object SQLite). En el primer despliegue, Wrangler puede preguntar si crear el Worker nuevo (`y`).
+  4. Desplegar: `npm run deploy` (el script pedirá confirmar escribiendo `FREE`, comprobará si `ADMIN_PASSWORD` ya existe en Cloudflare y, si hace falta crearla o cambiarla, pedirá la contraseña de forma interactiva en modo oculto validando un mínimo de 12 caracteres antes de subirla con `wrangler secret put ADMIN_PASSWORD`, publicando después el Worker + Durable Object SQLite). En el primer despliegue, Wrangler puede preguntar si crear el Worker nuevo (`y`).
 - **Prueba local**: `npm run setup` (crea `.dev.vars`) y `npm run dev` (escucha en `http://127.0.0.1:8787/`).
 - **Seguridad obligatoria**: nunca pedir al usuario su contraseña por el chat, nunca escribir `ADMIN_PASSWORD` en código ni en archivos públicos, y nunca subir `.dev.vars` a Git.
 
@@ -76,9 +77,9 @@ KahUS funciona como un concurso interactivo en clase, charlas o reuniones. Se di
 
 | Pantalla | Dirección (ruta) | ¿Quién la abre? | ¿Para qué sirve? |
 | --- | --- | --- | --- |
-| **Jugadores** | `/` o `/jugar` | Cada participante en su móvil | Escribir un apodo, elegir uno de los 20 animales y pulsar **A (rojo)**, **B (verde)**, **C (azul)** o **D (amarillo)**. Los jugadores **no ven el texto de la pregunta ni las opciones** en el móvil: miran la pantalla proyectada. |
-| **Administración** | `/admin` | Solo el anfitrión (con contraseña) | Gestionar la colección de cuestionarios, importarlos o exportarlos, probarlos en vista previa, abrir/cerrar la sala, expulsar participantes y controlar el ritmo de la partida. |
-| **Pantalla proyectada** | `/pantalla` | Ordenador conectado al proyector o TV | Mostrar al público el código QR y enlace de entrada, los animales que se unen, cada pregunta con sus 4 opciones (e imagen opcional), los votos al revelar, el Top 5 intermedio y el podio final. |
+| **Jugadores** | `/` o `/jugar` | Cada participante en su móvil | Escribir un apodo, elegir uno de los 20 animales y pulsar **A (▲ rojo)**, **B (◆ verde)**, **C (● azul)** o **D (■ amarillo)**. Los jugadores **no ven el texto de la pregunta ni las opciones** en el móvil: miran la pantalla proyectada. |
+| **Administración** | `/admin` | Solo el anfitrión (con contraseña) | Gestionar la colección de cuestionarios, importarlos o exportarlos, probarlos en vista previa, abrir/cerrar la sala (incluso durante la partida), expulsar participantes, avanzar con atajos (`Espacio` / `→`) y descargar la clasificación final en CSV. |
+| **Pantalla proyectada** | `/pantalla` | Ordenador conectado al proyector o TV | Mostrar al público el código QR (ampliable al clic) y enlace de entrada, los animales que se unen, cada pregunta con sus 4 opciones con iconos geométricos e imagen opcional, barras de votos al revelar, Top 5 intermedio, podio final, modo **pantalla completa** y **sonido opcional**. |
 
 > **Consejo práctico para el anfitrión:** Abre `/pantalla` en una ventana del proyector (puedes hacerlo desde el botón **Abrir pantalla ↗** dentro de `/admin`) y mantén `/admin` en la pantalla privada de tu portátil o tablet para ir pasando de fase sin que el público vea tu panel.
 
@@ -100,9 +101,10 @@ flowchart TD
    - Cada partida hace una **copia independiente** del cuestionario. Si editas o borras el cuestionario original durante la partida, la sesión en curso no se altera.
    - En `/pantalla` y en `/admin` aparecen el **código QR** y el enlace directo.
    - Los participantes entran, escriben un apodo (entre 2 y 20 caracteres) y escogen uno de los **20 animales** ilustrados en SVG.
-   - El anfitrión puede pulsar **Cerrar entrada / Abrir entrada** en cualquier momento o **expulsar (`×`)** a cualquier participante si hiciera falta.
+   - El anfitrión puede pulsar **Cerrar entrada / Abrir entrada** en cualquier momento (tanto en la sala de espera como durante la partida para permitir **entrada tardía** con 0 puntos hasta el límite de 60) o **expulsar (`×`)** a cualquier participante si hiciera falta (cerrando su sesión e impidiendo que vuelva a entrar en esa partida tanto con ese mismo apodo como desde la misma sesión/cookie).
 3. **Lanzar pregunta (`Empezar primera pregunta →` / `Siguiente pregunta →`)**:
    - En `/pantalla` aparece la pregunta, la imagen (si tiene), las cuatro opciones A–D y la barra de tiempo (configurable entre 5 y 180 segundos).
+   - Si el grupo necesita más margen mientras la pregunta sigue abierta, el anfitrión puede pulsar **`+10 s`** en `/admin` para añadir 10 segundos extra en directo (hasta un máximo de +120 segundos sobre el tiempo inicial o 300 segundos en total).
    - En los móviles aparecen cuatro botones grandes de colores (**A**, **B**, **C**, **D**). Cada jugador solo puede responder **una vez** por pregunta.
    - Si un jugador recarga la página por accidente, **conserva su sesión y sus puntos** automáticamente mediante una cookie. Si abre otra pestaña con la misma sesión, la pestaña anterior se cierra para evitar duplicados.
 4. **Cierre de respuestas**:
@@ -112,12 +114,15 @@ flowchart TD
 5. **Revelar respuesta (`Revelar respuesta ✓`)**:
    - `/pantalla` marca la opción correcta y muestra cuántos votos recibió cada opción.
    - Cada móvil muestra si acertó, cuántos puntos ganó en esa pregunta, su puntuación acumulada y su puesto actual.
-6. **Clasificación entre preguntas (`Mostrar clasificación →`)**:
+6. **Clasificación entre preguntas (`Mostrar clasificación →`) o salto directo (`Siguiente pregunta →`)**:
    - Entre pregunta y pregunta, `/pantalla` muestra el **Top 5** con puesto, animal, apodo y puntos totales.
+   - Si quieres agilizar cuestionarios largos, desde los resultados puedes pulsar directamente **Siguiente pregunta →** para saltarte la clasificación intermedia.
+   - En `/admin` también puedes avanzar de fase con las teclas **`Espacio`** o **`→`** (cuando no estés escribiendo ni con un diálogo abierto).
    - Cada participante ve en su móvil su propio puesto exacto entre todos los jugadores, aunque no esté entre los cinco primeros.
 7. **Podio final (`Preparar el podio →`)**:
    - Al terminar la última pregunta se pasa directamente al podio (sin adelantar el ganador en la clasificación).
    - El anfitrión descubre manualmente el podio paso a paso pulsando el botón correspondiente: primero el **tercer puesto**, luego el **segundo** y finalmente el **primer puesto**.
+   - Desde la vista del podio en `/admin`, puedes pulsar **Descargar clasificación (CSV)** para guardar los resultados finales antes de cerrar la sala, o pulsar **Jugar otra vez** (si el cuestionario sigue en tu colección) para reiniciar directamente una nueva sala de espera con el mismo cuestionario sin volver a configurarlo.
 8. **Finalizar partida**:
    - Al pulsar **Finalizar partida**, la sala se cierra y se borran los participantes y puntuaciones de esa sesión. Los cuestionarios guardados en tu colección permanecen intactos.
 
@@ -143,7 +148,7 @@ Consta de **8 preguntas sobre cómo funciona KahUS**, pensadas para que puedas h
 
 Desde `/admin` tienes dos maneras de crear cuestionarios:
 
-1. **Editor visual**: pulsa **＋ Crear cuestionario**, rellena título, descripción opcional, preguntas, las 4 opciones A–D, marca el círculo de la respuesta correcta, elige los segundos (5–180) y añade opcionalmente una URL HTTPS de imagen. Puedes reordenar preguntas con `↑` y `↓`, duplicar cuestionarios y probarlos con **Vista previa** antes incluso de guardarlos.
+1. **Editor visual**: pulsa **＋ Crear cuestionario**, rellena título, descripción opcional, elige el **modo de puntuación** (**Rapidez: 500–1.000 puntos** o **Solo acierto: 1.000 puntos fijos**), añade las preguntas, las 4 opciones A–D, marca el círculo de la respuesta correcta, elige los segundos (5–180) y añade opcionalmente una URL HTTPS de imagen. Puedes reordenar preguntas con `↑` y `↓`, duplicar cuestionarios y probarlos con **Vista previa** antes incluso de guardarlos.
 2. **Importar plantilla (CSV o JSON)**: ideal si prefieres escribir tus preguntas en **Excel**, **LibreOffice Calc** o **Google Sheets**, o pedirle a una IA que te genere el archivo listo para importar.
 
 ### Reglas de las plantillas
@@ -155,7 +160,7 @@ Desde `/admin` tienes dos maneras de crear cuestionarios:
 
 ### Formato del archivo CSV (para Excel / Google Sheets)
 
-Cada fila es una pregunta. Se admiten coma (`,`), punto y coma (`;`) o tabulador como separadores, y celdas entre comillas con saltos de línea. **Guárdalo siempre como CSV UTF-8** para conservar tildes y la letra `ñ`.
+Cada fila es una pregunta. Se admiten coma (`,`), punto y coma (`;`) o tabulador como separadores, cabeceras con o sin tildes (`titulo`/`título`, `descripcion`/`descripción`, `puntuacion`/`puntuación`), columnas vacías sobrantes al final generadas por Excel y celdas entre comillas con saltos de línea. **Guárdalo siempre como CSV UTF-8** para conservar tildes y la letra `ñ` (aunque si subes un archivo exportado en codificación Windows-1252 desde un Excel antiguo, la aplicación intentará convertirlo automáticamente).
 
 | Columna | Obligatoria | Qué poner |
 | --- | --- | --- |
@@ -166,15 +171,17 @@ Cada fila es una pregunta. Se admiten coma (`,`), punto y coma (`;`) o tabulador
 | `correcta` | Sí | Letra de la respuesta correcta: `A`, `B`, `C` o `D`. |
 | `segundos` | Opcional | Tiempo en segundos entre `5` y `180`. Si se deja vacío, usa `20`. |
 | `imagen` | Opcional | Enlace directo `https://...` a una imagen pública (las imágenes no se suben al servidor; se cargan desde su URL). |
+| `puntuacion` | Opcional | Modo de puntuación del cuestionario: `rapidez` (por defecto) o `fija`. Igual que el título, puede ir solo en la primera fila; si se repite, debe coincidir. |
 
 ### Formato del archivo JSON
 
-En JSON, el campo `correct` es un número del `0` al `3` (`0` = A, `1` = B, `2` = C, `3` = D):
+En JSON, el campo `correct` es un número del `0` al `3` (`0` = A, `1` = B, `2` = C, `3` = D) y el campo opcional `scoring` admite `"speed"` (por defecto) o `"fixed"`:
 
 ```json
 {
   "title": "Mi próximo reto",
   "description": "Un cuestionario para compartir.",
+  "scoring": "speed",
   "questions": [
     {
       "text": "¿Cuál es el planeta más grande del sistema solar?",
@@ -209,6 +216,7 @@ Para que los jugadores puedan entrar desde sus móviles escaneando el código QR
      Debe mostrar algo como `v22.x.x` o `v24.x.x`.
 2. **Este proyecto descargado en tu ordenador**:
    - Si estás en GitHub, pulsa el botón verde **`Code` → `Download ZIP`** y descomprime el archivo en una carpeta fácil de encontrar (por ejemplo, `C:\KahUS`).
+   - **Comprueba la carpeta correcta al descomprimir**: entra dentro de la carpeta que contiene directamente el archivo `package.json` (a veces Windows crea una carpeta contenedora `KahUS-main\KahUS-main\`).
    - O, si tienes Git instalado:
      ```powershell
      git clone <URL-DEL-REPOSITORIO>
@@ -216,6 +224,7 @@ Para que los jugadores puedan entrar desde sus móviles escaneando el código QR
      ```
 3. **Una cuenta gratuita en Cloudflare**:
    - Regístrate sin coste en [dash.cloudflare.com](https://dash.cloudflare.com/).
+   - **Obligatorio en cuentas nuevas:** abre el correo de verificación que envía Cloudflare y confirma tu dirección de email antes de intentar crear tu subdominio `*.workers.dev` o desplegar.
 
 ### Paso 1: Confirmar que tu cuenta usa el plan gratuito (**Workers Free**)
 
@@ -235,6 +244,11 @@ npm install
 ```
 
 Espera a que termine (puede tardar 1–2 minutos la primera vez). Al finalizar, copiará automáticamente la librería del código QR en `public/vendor/qrcode.js`.
+
+> **Si Windows PowerShell bloquea `npm` con `ExecutionPolicy` (`no se puede cargar el archivo ... npm.ps1`):** abre **Símbolo del sistema (`cmd`)**, ejecuta `npm.cmd install`, o habilita scripts locales en PowerShell ejecutando una vez:
+> ```powershell
+> Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+> ```
 
 ### Paso 3 (Opcional): Personalizar el nombre de tu aplicación
 
@@ -258,6 +272,7 @@ node scripts/cloudflare.mjs login
 
 - Se abrirá automáticamente una pestaña en tu navegador pidiéndote autorización para **Wrangler** (la herramienta oficial de Cloudflare).
 - Pulsa **Allow** (Permitir). Cuando veas el mensaje de confirmación, vuelve a la terminal.
+- **Firewall / `localhost:8976`:** durante el inicio de sesión OAuth, Wrangler abre temporalmente un puerto local en `http://localhost:8976` para recibir la confirmación del navegador. Si el Firewall de Windows pregunta, permite el acceso en redes privadas, o copia y pega en tu navegador la URL que muestra la terminal si la pestaña no se abre sola.
 - *(Solo si tu usuario de Cloudflare pertenece a varias cuentas)*: configura la variable de entorno `CLOUDFLARE_ACCOUNT_ID` con el ID de tu cuenta gratuita (o añade `"account_id": "TU_ID"` en `wrangler.jsonc` sin subirlo a un repositorio público).
 
 ### Paso 5: Publicar la aplicación y definir tu contraseña de administrador
@@ -274,9 +289,9 @@ El script te guiará paso a paso en la terminal:
 2. **Primera creación del Worker** *(solo la primera vez)*: Wrangler puede preguntar algo como:
    > `There doesn't seem to be a Worker called "kahus". Do you want to create a new Worker with that name and add secrets to it? (Y/n)`
    Escribe **`y`** y pulsa `Enter`.
-3. **Contraseña del administrador**: Wrangler te pedirá escribir el valor para `ADMIN_PASSWORD`.
+3. **Contraseña del administrador**: si aún no existe en Cloudflare (o si confirmas que quieres cambiarla en un re-despliegue), el script `npm run deploy` te pedirá escribir el valor para `ADMIN_PASSWORD`.
    - Elige una contraseña única y segura de **al menos 12 caracteres** (guárdala en un gestor de contraseñas o en un lugar seguro).
-   - Mientras la escribes en Wrangler **no aparecerán letras ni asteriscos** por seguridad: escríbela normalmente y pulsa `Enter`.
+   - La validación se hace de forma interactiva en **modo oculto**: mientras la escribes **no aparecerán letras ni asteriscos** por seguridad, y el propio script comprobará que tenga al menos 12 caracteres antes de enviarla a Cloudflare mediante Wrangler.
    - Cloudflare guarda esta contraseña cifrada como **secreto remoto** (nunca aparece en el código ni en archivos públicos).
 4. **Publicación final**: Wrangler subirá la aplicación, configurará el almacenamiento interno (Durable Object SQLite) y al final mostrará tu dirección HTTPS lista para usar, por ejemplo:
    ```text
@@ -308,8 +323,8 @@ Sustituye `<tu-url>` por la dirección que te dio Cloudflare:
 Gratuito significa **dentro de las cuotas del plan Workers Free**, no un servicio ilimitado ni con garantía comercial de disponibilidad:
 
 - **Posible *delay* con muchos jugadores:** al tratarse de un despliegue gratuito gestionado desde una única sala en Cloudflare (sumado a la calidad de la conexión móvil o Wi-Fi del lugar), cuando hay muchos participantes respondiendo al mismo tiempo puede notarse cierto retraso (*delay*) en la sincronización. Es totalmente normal en planes gratuitos: recomendamos usar temporizadores de al menos 15–20 segundos en eventos numerosos.
-- Cloudflare ofrece actualmente **100.000 solicitudes/día** en *Workers Free*.
-- **Durable Objects con almacenamiento SQLite** (donde se guardan tus cuestionarios y el estado de la partida en vivo) dispone de su propia cuota gratuita diaria de solicitudes, duración y almacenamiento.
+- Cloudflare ofrece actualmente **100.000 solicitudes/día** en *Workers Free* (los recursos estáticos servidos directamente mediante `public/_headers` sin pasar por el Worker ni siquiera consumen invocaciones).
+- **Durable Objects con almacenamiento SQLite (plan Free)**: incluye **100.000 solicitudes/día**, **100.000 filas SQL escritas/día** y **13.000 GB-s/día** de duración de cómputo (además de 5 GB de almacenamiento total y 5 millones de filas leídas/día). KahUS guarda cuestionarios, jugadores y respuestas en filas SQL independientes para minimizar las filas escritas en cada acción y no reenviar broadcasts innecesarios a los 60 móviles mientras responden.
 - KahUS utiliza la **API de hibernación de WebSockets** de Cloudflare para consumir el mínimo cuando la sala está esperando. Los mensajes WebSocket entrantes cuentan con relación 20:1 y los salientes no se cobran como solicitudes.
 - En *Workers Free*, si se supera alguna cuota, Cloudflare devuelve error temporal en esa operación en lugar de cobrarte. (En cambio, una cuenta con *Workers Paid* sí podría facturar exceso de uso).
 - Documentación oficial de precios y cuotas:
@@ -339,9 +354,14 @@ npm run dev
 
 > **Nota sobre el modo local:** La dirección `127.0.0.1` y su código QR **solo funcionan en tu propio ordenador**, no desde los móviles de otras personas. Para jugar en directo con móviles necesitas desplegarlo en Cloudflare (sección anterior).
 
-### Modo QA (pruebas rápidas)
+### Modo QA y prueba rápida (`smoke.mjs`)
 
 `npm run dev:qa` arranca un servidor local en loopback (`127.0.0.1:8787`) con una credencial temporal exclusiva para pruebas locales (`preview-local-only-2026`), sin usar ni modificar `.dev.vars` ni Cloudflare. No debe exponerse a Internet.
+
+Para ejecutar la comprobación HTTP rápida contra ese servidor:
+
+1. En una terminal, arranca `npm run dev:qa`.
+2. En otra terminal (en la carpeta del proyecto), ejecuta `node scripts/smoke.mjs` para verificar rutas HTML, cabeceras CSP/seguridad, recursos estáticos y limpieza de datos de QA.
 
 ---
 
@@ -349,9 +369,12 @@ npm run dev
 
 ### Puntuación y desempates
 
-- **Acierto**: otorga entre **500 y 1.000 puntos** según la rapidez con la que el servidor recibe la respuesta:
+Cada cuestionario permite elegir entre dos modos de puntuación:
+
+- **Rapidez (500–1.000 puntos, por defecto)**: cada acierto otorga entre **500 y 1.000 puntos** según la rapidez con la que el servidor recibe la respuesta (teniendo en cuenta el tiempo añadido con **`+10 s`**, si se usó):
   $$\text{puntos} = \operatorname{redondear}\!\left(500 + 500 \times \left(1 - \frac{\text{tiempo}}{\text{duración}}\right)\right)$$
-- **Fallo o sin respuesta**: **0 puntos**.
+- **Solo acierto (1.000 puntos fijos)**: cada acierto dentro del tiempo otorga **1.000 puntos fijos**, sin penalizar por responder más despacio.
+- **Fallo o sin respuesta**: **0 puntos** en ambos modos.
 - **Desempates**:
   1. Menor tiempo total acumulado en respuestas acertadas.
   2. Orden de entrada en la sala.
@@ -360,19 +383,19 @@ npm run dev
 ### Privacidad y moderación
 
 - **Sin cuentas de usuario ni historial**: las partidas, apodos y puntuaciones se eliminan al finalizar la partida o automáticamente a las **12 horas**. Solo los cuestionarios permanecen guardados.
-- **Filtro local de apodos**: incluye una lista local ampliable en `src/core.js` que cubre español y términos frecuentes en inglés (normalizando tildes, mayúsculas, separadores y sustituciones como `0→o`, `3→e`, etc.). No es infalible; por eso el anfitrión también puede expulsar jugadores manualmente. No se envían datos a servicios externos.
+- **Filtro local de apodos**: incluye una lista local ampliable en `src/core.js` que cubre español y términos frecuentes en inglés (normalizando tildes con preservación de la `ñ`, mayúsculas, separadores y sustituciones como `0→o`, `3→e`, etc., evitando falsos positivos en palabras comunes). No es infalible; por eso el anfitrión también puede expulsar jugadores manualmente (bloqueando tanto su apodo como su sesión/cookie para impedir que reentren en esa partida). No se envían datos a servicios externos.
 - **Imágenes**: se cargan directamente desde las URLs HTTPS que indiques en cada pregunta (no se suben archivos al servidor). Si el servidor externo retira o bloquea la imagen, se muestra un aviso discreto.
 - **Visibilidad pública**: el enlace de entrada (`/`) y `/pantalla` son públicos. Cerrar la entrada impide nuevos jugadores, pero la URL no es una invitación privada.
 
 ### Medidas de seguridad técnicas
 
 - Contraseña de administrador almacenada exclusivamente como secreto en Cloudflare (`ADMIN_PASSWORD`) o en `.dev.vars` local (ignorado por Git).
-- Límite de intentos fallidos de inicio de sesión (máximo 8 intentos cada 15 minutos por IP).
+- Límite de intentos fallidos de inicio de sesión (con pausas progresivas por IP y almacenamiento acotado) y límite anti-inundación en `/api/join` compatible con redes NAT compartidas de aula.
 - Cookies de sesión `HttpOnly` y `SameSite=Strict` (y `Secure` en HTTPS), con revocación al cerrar sesión.
 - Validación estricta de cabecera `Origin` en escrituras y WebSockets.
-- Todas las validaciones y cálculos de puntuación se ejecutan en el servidor.
-- Contenido de texto escapado contra XSS y cabecera `Content-Security-Policy` restrictiva (`frame-ancestors 'none'`).
-- Almacenamiento de cuestionarios y salas grandes dividido en bloques binarios con transacciones atómicas dentro del Durable Object SQLite.
+- Todas las validaciones y cálculos de puntuación se ejecutan en el servidor, con control de versión monotónico en avances del anfitrión.
+- Contenido de texto escapado contra XSS y cabecera `Content-Security-Policy` restrictiva (`frame-ancestors 'none'` y `connect-src` limitado al origen y su esquema `ws:`/`wss:`).
+- Almacenamiento nativo en tablas SQLite (`quizzes`, `kv`, `room_players`) dentro del Durable Object, con carga perezosa de cuestionarios y migración automática desde documentos KV anteriores.
 
 ---
 
@@ -382,8 +405,8 @@ npm run dev
 
 - `src/core.js`: reglas del juego, validaciones, filtro de apodos, puntuación y estado público por rol.
 - `src/worker.js`: Worker de Cloudflare, rutas HTTP/API, autenticación, sesiones, persistencia en Durable Object SQLite y WebSockets con hibernación.
-- `public/`: interfaz web sin frameworks (`index.html`, `app.js`, `styles.css`, `animals.js`, `leaderboard.js`, `preview.js`, `quiz-format.js`, `templates.js`, `favicon.svg` y `plantillas/ejemplo.{csv,json}`).
-- `scripts/`: scripts de configuración local (`setup.mjs`), ejecución (`dev.mjs`), envoltorio de Wrangler (`cloudflare.mjs`), despliegue (`deploy.mjs`), copia de dependencias locales (`vendor.mjs`) y prueba rápida HTTP (`smoke.mjs`).
+- `public/`: interfaz web sin frameworks (`index.html`, `app.js`, `styles.css`, `animals.js`, `leaderboard.js`, `preview.js`, `quiz-format.js`, `templates.js`, `favicon.svg`, `_headers` y `plantillas/ejemplo.{csv,json}`).
+- `scripts/`: comprobación de entorno (`env-check.mjs`), configuración local (`setup.mjs`), ejecución (`dev.mjs`), envoltorio de Wrangler (`cloudflare.mjs`), despliegue (`deploy.mjs`), copia de dependencias locales (`vendor.mjs`) y prueba rápida HTTP (`smoke.mjs`).
 - `tests/`: pruebas unitarias y de integración (`core.test.js`, `leaderboard.test.js`, `templates.test.js`, `integration.test.js`).
 - `ejemplos/`: partida de prueba lista para importar (`partida-de-prueba.csv` y `partida-de-prueba.json`) que explica el funcionamiento de la aplicación mientras se juega.
 - `wrangler.jsonc`: configuración del Worker y del Durable Object SQLite para Cloudflare Workers Free.
@@ -408,6 +431,9 @@ node scripts/cloudflare.mjs deploy --dry-run --outdir .wrangler/build
 ## Solución de problemas frecuentes
 
 - **`"node"` o `"npm"` no se reconoce como un comando**: Node.js no está instalado o abriste la terminal antes de instalarlo. Instala Node.js 22+ desde [nodejs.org](https://nodejs.org/), cierra la terminal y ábrela de nuevo.
+- **PowerShell dice que `npm.ps1` está bloqueado (`ExecutionPolicy`)**: usa `cmd` (`npm.cmd install`) o ejecuta `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` en PowerShell.
+- **`package.json` no encontrado al ejecutar `npm install`**: comprueba que estás dentro de la carpeta descomprimida que contiene `package.json` (no en una carpeta padre vacía).
+- **Cloudflare no permite crear `*.workers.dev` o falla el primer despliegue**: verifica tu dirección de correo electrónico desde el email de confirmación de Cloudflare.
 - **Al entrar en `/admin` dice que falta configurar la contraseña**: ejecuta `npm run setup` (en local) o `node scripts/cloudflare.mjs secret put ADMIN_PASSWORD` (en Cloudflare) con una contraseña de al menos 12 caracteres.
 - **El código QR no funciona en los móviles**: estás usando el modo local (`http://127.0.0.1:8787/`). Para conectar móviles necesitas desplegar en Cloudflare (`npm run deploy`) y abrir la URL `https://...workers.dev`.
 - **Al importar un CSV desde Excel salen caracteres raros (`Ã¡`, `Ã±`)**: vuelve a guardar el archivo en Excel eligiendo el formato **CSV UTF-8 (delimitado por comas)**.
